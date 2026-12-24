@@ -14,5 +14,3 @@ Publish the `main` branch and repository root through GitHub Pages. No build dep
 - `styles.css`: layout and visual styles
 - `app.js`: language switching, search and navigation
 - `portrait.png`: profile photo
-
-Design references: [Ronglong Wu](https://wrl297.github.io/) and [Zhihao Zhang](https://zhihaoz.me/). Implementation written independently.
