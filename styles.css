@@ -8,3 +8,6 @@ html[data-language=zh] .intro{line-height:1.7}html[data-language=zh] .eyebrow{le
 @media(max-width:760px){.profile-affiliation br{display:initial}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.site-header,.publication-controls,.paper-links,.copy-status,#copy-email,.contact-monogram{display:none}.page-layout{display:block;padding:0}.profile{position:static;display:block;float:left;width:200px;margin:0 30px 15px 0}.portrait-wrap{width:120px;height:140px}.profile-rule,.sidebar-topics{display:none}.publication{break-inside:avoid}body{font-size:12px}.about-section h2{font-size:26px}.intro{font-size:20px}.contact-section{break-inside:avoid}footer{padding:10px 0}}
+
+.ccf-badge{display:block;margin-top:5px;padding:1px 5px;border-radius:3px;background:#fff3e0;color:#98570a;font-size:.75rem;font-weight:600;white-space:nowrap}
+@media(max-width:420px){.publication-stamp{flex-wrap:wrap}.ccf-badge{margin-top:0}}
