@@ -6,7 +6,6 @@
   const filters = [...document.querySelectorAll('.filter')];
   const resultCount = document.querySelector('#result-count');
   const emptyState = document.querySelector('#empty-state');
-  const copyButton = document.querySelector('#copy-email');
   const menuButton = document.querySelector('#menu-toggle');
   const mobileNav = document.querySelector('#mobile-nav');
   let filter = 'all';
@@ -35,11 +34,7 @@
     languageButton.textContent = language === 'en' ? '中文' : 'EN';
     languageButton.setAttribute('aria-label', language === 'en' ? '切换为中文' : 'Switch to English');
     search.placeholder = language === 'en' ? 'Search papers…' : '搜索论文…';
-    const copyLabel = language === 'en' ? 'Copy email address' : '复制邮箱地址';
-    copyButton.setAttribute('aria-label', copyLabel);
-    copyButton.title = copyLabel;
     menuButton.setAttribute('aria-label', language === 'en' ? 'Toggle navigation' : '展开或收起导航');
-    document.querySelector('#copy-status').textContent = '';
     try { localStorage.setItem('shuyue-home-language', language); } catch {}
     applyFilters();
   }
@@ -58,15 +53,6 @@
   mobileNav.addEventListener('click', event => {if(event.target.closest('a')) closeMenu();});
   document.addEventListener('keydown', event => { if(event.key === 'Escape' && !mobileNav.hidden) {closeMenu(); menuButton.focus();} });
   window.matchMedia('(min-width: 761px)').addEventListener('change', event => {if(event.matches) closeMenu();});
-  copyButton.addEventListener('click', async () => {
-    const status = document.querySelector('#copy-status');
-    try {
-      await navigator.clipboard.writeText(copyButton.dataset.email);
-      status.textContent = language === 'en' ? 'Email address copied.' : '邮箱地址已复制。';
-    } catch {
-      status.textContent = language === 'en' ? 'Please select and copy the email address above.' : '请选中上方邮箱地址进行复制。';
-    }
-  });
   const portrait = document.querySelector('.portrait-wrap img');
   portrait.addEventListener('error', () => {portrait.hidden = true;});
   if (portrait.complete && !portrait.naturalWidth) portrait.hidden = true;
@@ -85,10 +71,11 @@
   window.addEventListener('hashchange', revealLinkedPaper);
   revealLinkedPaper();
   const navLinks = [...document.querySelectorAll('.desktop-nav a, .mobile-nav a')];
-  const sections = ['about','research','publications','education','contact'].map(id => document.getElementById(id));
+  const sections = ['about','research','publications','education','awards'].map(id => document.getElementById(id));
   function updateNav() {
     let active=sections[0].id;
     sections.forEach(section => {if(section.getBoundingClientRect().top <= 160) active=section.id;});
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) active=sections[sections.length - 1].id;
     navLinks.forEach(link => {if(link.hash === `#${active}`) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');});
   }
   let ticking=false;

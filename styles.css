@@ -10,3 +10,13 @@ html[data-language=zh] .intro{line-height:1.7}html[data-language=zh] .eyebrow{le
 @media print{.site-header,.publication-controls,.paper-links,.copy-status,#copy-email,.contact-monogram{display:none}.page-layout{display:block;padding:0}.profile{position:static;display:block;float:left;width:200px;margin:0 30px 15px 0}.portrait-wrap{width:120px;height:140px}.profile-rule,.sidebar-topics{display:none}.publication{break-inside:avoid}body{font-size:12px}.about-section h2{font-size:26px}.intro{font-size:20px}.contact-section{break-inside:avoid}footer{padding:10px 0}}
 
 .ccf-badge{display:inline-block;margin-left:4px;padding:1px 6px;border:1px solid #bfd3eb;border-radius:4px;background:#f0f6fc;color:#2365a8;font-size:.75rem;font-weight:600;line-height:1.5;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
+.awards-section,.service-section{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.awards-list{list-style:none;padding:0;margin:0}
+.awards-list li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:19px;font-size:15px}
+.award-year{font-size:13px;color:var(--muted);padding-top:2px}
+.awards-list p{margin:0}
+.reviewer-list{padding-left:20px;margin:0;font-size:15px}
+.reviewer-list li{padding-left:3px;margin-bottom:9px}
+.reviewer-list li::marker{color:#83a6be}
+.service-section{padding-bottom:28px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.awards-section,.service-section{margin-top:28px;padding-top:26px}.awards-list li{grid-template-columns:42px minmax(0,1fr);gap:14px}}
